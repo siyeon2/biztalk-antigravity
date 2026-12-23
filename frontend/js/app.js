@@ -1,5 +1,11 @@
-const API_BASE =
-  window.location.port === "8000" ? window.location.origin : "http://localhost:8000";
+const isLocalSeparateServer =
+  window.location.protocol === "file:" ||
+  (["localhost", "127.0.0.1"].includes(window.location.hostname) &&
+    window.location.port !== "8000");
+
+const API_BASE = isLocalSeparateServer
+  ? "http://localhost:8000"
+  : window.location.origin;
 
 const inputTextEl = document.getElementById("inputText");
 const outputTextEl = document.getElementById("outputText");
